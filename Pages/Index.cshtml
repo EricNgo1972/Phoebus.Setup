@@ -1,0 +1,30 @@
+@page
+@model Phoebus.Setup.Pages.IndexModel
+
+<section class="card">
+    <h2>Welcome</h2>
+    <p>This setup runs only once to configure your Phoebus appliance.</p>
+
+    <dl class="details">
+        <dt>Hostname</dt>
+        <dd>@Model.Hostname</dd>
+    </dl>
+
+    <h3>Access URLs</h3>
+    <ul>
+        <li><code>@Model.HostnameUrl</code></li>
+        @if (Model.IpAddresses.Count == 0)
+        {
+            <li>No active non-loopback IPv4 address found.</li>
+        }
+        else
+        {
+            @foreach (var ip in Model.IpAddresses)
+            {
+                <li><code>http://@ip:8080</code></li>
+            }
+        }
+    </ul>
+
+    <a class="button" asp-page="/Setup/Step0_Company">Start Setup</a>
+</section>

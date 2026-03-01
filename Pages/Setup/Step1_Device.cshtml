@@ -1,0 +1,34 @@
+@page
+@model Phoebus.Setup.Pages.Setup.Step1DeviceModel
+
+<section class="card">
+    <h2>Step 1 - Device Name</h2>
+
+    <p>Current hostname: <strong>@Model.CurrentHostname</strong></p>
+
+    @if (Model.CanChangeHostname)
+    {
+        <form method="post" asp-page-handler="Apply">
+            <label asp-for="NewHostname">New hostname</label>
+            <input asp-for="NewHostname" autocomplete="off" />
+            <p class="hint">Allowed characters: a-z, 0-9, dash (-). Input is normalized to lowercase.</p>
+            <button class="button" type="submit">Apply Hostname</button>
+        </form>
+    }
+    else
+    {
+        <label asp-for="NewHostname">Device hostname</label>
+        <input asp-for="NewHostname" readonly />
+        <p class="hint">Device name changes are disabled in development environments.</p>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Model.ResultMessage))
+    {
+        <p class="@(Model.IsSuccess ? "status-ok" : "status-error")">@Model.ResultMessage</p>
+    }
+
+    @if (Model.IsSuccess || !Model.CanChangeHostname)
+    {
+        <a class="button secondary" asp-page="/Setup/Step2_Database">Continue to Step 2</a>
+    }
+</section>

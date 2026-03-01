@@ -1,0 +1,29 @@
+@page
+@model Phoebus.Setup.Pages.Setup.Step0CompanyModel
+
+<section class="card">
+    <h2>Step 0 - Company Registration</h2>
+    <p>Register this appliance with your company details. Device identity is stable and reused across retries.</p>
+
+    @if (!string.IsNullOrWhiteSpace(Model.DeviceId))
+    {
+        <p class="hint">DeviceId: <code>@Model.DeviceId</code></p>
+    }
+
+    <form method="post" asp-page-handler="Register">
+        <label asp-for="CompanyName">Company name</label>
+        <input asp-for="CompanyName" />
+
+        <label asp-for="Email">Email</label>
+        <input asp-for="Email" type="email" />
+
+        <button class="button" type="submit">Register Company</button>
+    </form>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ResultMessage))
+    {
+        <p class="@(Model.IsSuccess ? "status-ok" : "status-error")">@Model.ResultMessage</p>
+    }
+
+    <a class="button secondary" asp-page="/Setup/Step1_Device">Continue to Step 1</a>
+</section>

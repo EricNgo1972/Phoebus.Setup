@@ -1,0 +1,57 @@
+@page
+@model Phoebus.Setup.Pages.Setup.Step2DatabaseModel
+
+<section class="card">
+    <h2>Step 2 - SQL Server Configuration</h2>
+
+    <form method="post" asp-page-handler="Test">
+        <label asp-for="Input.Host">Host</label>
+        <input asp-for="Input.Host" />
+
+        <label asp-for="Input.Port">Port</label>
+        <input asp-for="Input.Port" type="number" min="1" max="65535" />
+
+        <label asp-for="Input.Username">Username</label>
+        <input asp-for="Input.Username" />
+
+        <label asp-for="Input.Password">Password</label>
+        <input asp-for="Input.Password" type="password" />
+
+        <label asp-for="Input.DatabaseName">Database name</label>
+        <input asp-for="Input.DatabaseName" />
+
+        <button class="button" type="submit">Test Connection</button>
+    </form>
+
+    @if (!string.IsNullOrWhiteSpace(Model.TestMessage))
+    {
+        <p class="@(Model.ConnectionReady ? "status-ok" : "status-error")">@Model.TestMessage</p>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Model.ServerVersion))
+    {
+        <p class="hint">Server version: @Model.ServerVersion</p>
+    }
+
+    @if (Model.CanCreateDatabase)
+    {
+        <form method="post" asp-page-handler="CreateDatabase">
+            <input type="hidden" asp-for="Input.Host" />
+            <input type="hidden" asp-for="Input.Port" />
+            <input type="hidden" asp-for="Input.Username" />
+            <input type="hidden" asp-for="Input.Password" />
+            <input type="hidden" asp-for="Input.DatabaseName" />
+            <button class="button secondary" type="submit">Create Database</button>
+        </form>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Model.CreateMessage))
+    {
+        <p class="@(Model.ConnectionReady ? "status-ok" : "status-error")">@Model.CreateMessage</p>
+    }
+
+    @if (Model.ConnectionReady)
+    {
+        <a class="button secondary" asp-page="/Setup/Step3_Finalize">Continue to Step 3</a>
+    }
+</section>

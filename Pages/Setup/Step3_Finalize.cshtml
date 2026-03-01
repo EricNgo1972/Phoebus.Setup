@@ -1,0 +1,25 @@
+@page
+@model Phoebus.Setup.Pages.Setup.Step3FinalizeModel
+
+<section class="card">
+    <h2>Step 3 - Finalize</h2>
+    <p>This writes the setup file to <code>/etc/phoebus/config.json</code>.</p>
+
+    <form method="post" asp-page-handler="Finalize">
+        <button class="button" type="submit">Finalize Setup</button>
+    </form>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ResultMessage))
+    {
+        <p class="@(Model.IsSuccess ? "status-ok" : "status-error")">@Model.ResultMessage</p>
+    }
+
+    @if (Model.IsSuccess)
+    {
+        <div class="status-ok">
+            <strong>Setup Complete.</strong>
+            <p>No reboot was performed automatically.</p>
+            <p>You can now stop this setup service and continue with application services.</p>
+        </div>
+    }
+</section>

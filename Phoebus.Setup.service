@@ -1,0 +1,16 @@
+[Unit]
+Description=Phoebus first-boot setup web app
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=!/etc/phoebus/config.json
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/phoebus-setup
+ExecStart=/usr/bin/dotnet /opt/phoebus-setup/Phoebus.Setup.dll
+Restart=on-failure
+RestartSec=5
+Environment=ASPNETCORE_ENVIRONMENT=Production
+
+[Install]
+WantedBy=multi-user.target
